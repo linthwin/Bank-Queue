@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "Branch": {
+      "title": "Branch",
+      "description": "Umbra Bank branch location metadata",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 16, "pattern": "^[A-Z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "activeCounters": { "type": "number" },
+        "totalCounters": { "type": "number" },
+        "leadSupervisor": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Online", "Maintenance", "Offline"] }
+      },
+      "required": ["code", "name", "region", "activeCounters", "totalCounters", "leadSupervisor", "status"]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Queue service prefix, bilingual kiosk labels, and SLA configuration",
+      "type": "object",
+      "properties": {
+        "prefix": { "type": "string", "minLength": 1, "maxLength": 4, "pattern": "^[A-Z]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "kioskTitleEn": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "kioskTitleMm": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "kioskDescEn": { "type": "string", "maxLength": 120 },
+        "kioskDescMm": { "type": "string", "maxLength": 160 },
+        "kioskWait": { "type": "string", "maxLength": 20 },
+        "slaTarget": { "type": "string", "maxLength": 20 },
+        "assignedCounters": { "type": "string", "maxLength": 40 },
+        "kioskStatus": { "type": "string", "enum": ["Visible", "Priority", "Hidden"] },
+        "isPriority": { "type": "boolean" },
+        "showOnKiosk": { "type": "boolean" }
+      },
+      "required": ["prefix", "name", "kioskTitleEn", "kioskTitleMm", "slaTarget", "assignedCounters", "kioskStatus"]
+    },
+    "QueueTicket": {
+      "title": "QueueTicket",
+      "description": "Customer queue ticket issued at kiosk and managed by tellers",
+      "type": "object",
+      "properties": {
+        "number": { "type": "string", "minLength": 3, "maxLength": 16, "pattern": "^[A-Z]+-[0-9]{3,5}$" },
+        "prefix": { "type": "string", "minLength": 1, "maxLength": 4, "pattern": "^[A-Z]+$" },
+        "service": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["Waiting", "Next", "Transferred", "Calling", "Serving", "Completed", "No-Show"]
+        },
+        "branchCode": { "type": "string", "minLength": 2, "maxLength": 16, "pattern": "^[A-Z0-9-]+$" },
+        "counter": { "type": "string", "maxLength": 16 },
+        "waitTime": { "type": "string", "maxLength": 24 },
+        "issuedAt": { "type": "string", "maxLength": 24 },
+        "calledAt": { "type": "string", "maxLength": 24 },
+        "serviceDuration": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["number", "prefix", "service", "status", "branchCode", "issuedAt", "createdAt", "updatedAt"]
+    },
+    "CounterState": {
+      "title": "CounterState",
+      "description": "Real-time lobby display status for each teller counter",
+      "type": "object",
+      "properties": {
+        "counter": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["serving", "calling", "ready", "break"] },
+        "ticket": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "prefixLabel": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["counter", "label", "status", "ticket", "updatedAt"]
+    },
+    "HistoryRecord": {
+      "title": "HistoryRecord",
+      "description": "Immutable teller service transaction outcome record",
+      "type": "object",
+      "properties": {
+        "ticket": { "type": "string", "minLength": 3, "maxLength": 16 },
+        "service": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "calledAt": { "type": "string", "maxLength": 24 },
+        "waitTime": { "type": "string", "maxLength": 24 },
+        "serviceDuration": { "type": "string", "maxLength": 24 },
+        "outcome": { "type": "string", "enum": ["Completed", "Transferred", "No-Show"] },
+        "counter": { "type": "string", "maxLength": 16 },
+        "teller": { "type": "string", "maxLength": 80 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticket", "service", "calledAt", "waitTime", "serviceDuration", "outcome", "counter", "teller", "ownerId", "createdAt"]
+    },
+    "StaffDirectoryEntry": {
+      "title": "StaffDirectoryEntry",
+      "description": "Non-PII staff roster and counter assignment entry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["Teller", "Branch Supervisor", "System Admin"] },
+        "branchCode": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "branchName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "counter": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["Active", "On Break", "Offline"] }
+      },
+      "required": ["name", "role", "branchCode", "branchName", "counter", "status"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated staff user profile (contains PII email)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["teller", "admin"] },
+        "branchCode": { "type": "string", "maxLength": 16 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "branchCode", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only operational audit activity entry",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "actor": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "branchCode": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "time": { "type": "string", "maxLength": 24 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action", "actor", "branchCode", "time", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/branches/{branchId}": {
+      "schema": { "$ref": "#/entities/Branch" },
+      "description": "Branch locations readable by kiosk and staff consoles; writable by admins."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceCategory" },
+      "description": "Service categories and bilingual kiosk labels; writable by admins."
+    },
+    "/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/QueueTicket" },
+      "description": "Active and waiting queue tickets synced across kiosk, display, and teller dashboard."
+    },
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/CounterState" },
+      "description": "Live counter status cards displayed on the lobby queue display."
+    },
+    "/history/{recordId}": {
+      "schema": { "$ref": "#/entities/HistoryRecord" },
+      "description": "Immutable completed, skipped, and transferred transaction records."
+    },
+    "/staffDirectory/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffDirectoryEntry" },
+      "description": "Non-PII staff assignment directory shown in Admin Branches & Users."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private staff user profile isolated by owner UID and admin."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only operational audit trail."
+    }
+  }
+}

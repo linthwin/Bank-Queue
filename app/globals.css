@@ -1,0 +1,429 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand & Accent Colors (Stitch BQMS tokens) */
+  --color-deep-burgundy: #0062CC;
+  --color-on-deep-burgundy: #FFFFFF;
+  --color-rich-claret: #004EA3;
+  --color-warm-taupe: #C2D7F5;
+  --color-warm-champagne: #E1EDFF;
+  --color-warm-ivory: #F3F8FF;
+  --color-amber-accent: #FFBF00;
+  --color-on-amber-accent: #0D2542;
+
+  /* Light Palette */
+  --color-light-primary: #0062CC;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #004EA3;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #004EA3;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E4EFFF;
+  --color-light-on-secondary-container: #0062CC;
+  --color-light-tertiary: #FFBF00;
+  --color-light-on-tertiary: #0D2542;
+  --color-light-tertiary-container: #E1EDFF;
+  --color-light-on-tertiary-container: #1B5E9E;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+  --color-light-warning: #9B4500;
+  --color-light-on-warning: #FFFFFF;
+  --color-light-warning-container: #FFDBCA;
+  --color-light-on-warning-container: #331200;
+  --color-light-success: #006D30;
+  --color-light-on-success: #FFFFFF;
+  --color-light-success-container: #95F8A7;
+  --color-light-on-success-container: #00210A;
+  --color-light-background: #F3F8FF;
+  --color-light-on-background: #1B5E9E;
+  --color-light-surface: #F3F8FF;
+  --color-light-surface-dim: #E1EDFF;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #EAF2FF;
+  --color-light-surface-container: #E1EDFF;
+  --color-light-surface-container-high: #D4E4FF;
+  --color-light-surface-container-highest: #C5DAFF;
+  --color-light-on-surface: #1B5E9E;
+  --color-light-surface-variant: #E1EDFF;
+  --color-light-on-surface-variant: #3E6E9E;
+  --color-light-outline: #6C8DB5;
+  --color-light-outline-variant: #C2D7F5;
+  --color-light-inverse-surface: #0D2542;
+  --color-light-inverse-on-surface: #F3F8FF;
+  --color-light-inverse-primary: #FFBF00;
+
+  /* Dark Palette */
+  --color-dark-primary: #4DA3FF;
+  --color-dark-on-primary: #081426;
+  --color-dark-primary-container: #004EA3;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #FFBF00;
+  --color-dark-on-secondary: #081426;
+  --color-dark-secondary-container: #1C3458;
+  --color-dark-on-secondary-container: #EDF4FF;
+  --color-dark-tertiary: #FFBF00;
+  --color-dark-on-tertiary: #081426;
+  --color-dark-tertiary-container: #3A300D;
+  --color-dark-on-tertiary-container: #FFF4CC;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-warning: #FFB68E;
+  --color-dark-on-warning: #532200;
+  --color-dark-warning-container: #763300;
+  --color-dark-on-warning-container: #FFDBCA;
+  --color-dark-success: #79DB8D;
+  --color-dark-on-success: #003916;
+  --color-dark-success-container: #005323;
+  --color-dark-on-success-container: #95F8A7;
+  --color-dark-background: #081426;
+  --color-dark-on-background: #EDF4FF;
+  --color-dark-surface: #081426;
+  --color-dark-surface-dim: #081426;
+  --color-dark-surface-bright: #1C3458;
+  --color-dark-surface-container-lowest: #06101E;
+  --color-dark-surface-container-low: #0F2038;
+  --color-dark-surface-container: #152947;
+  --color-dark-surface-container-high: #1C3458;
+  --color-dark-surface-container-highest: #24406B;
+  --color-dark-on-surface: #EDF4FF;
+  --color-dark-surface-variant: #24406B;
+  --color-dark-on-surface-variant: #A8C4E6;
+  --color-dark-outline: #5D80AB;
+  --color-dark-outline-variant: #24406B;
+  --color-dark-inverse-surface: #EDF4FF;
+  --color-dark-inverse-on-surface: #081426;
+  --color-dark-inverse-primary: #0062CC;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-DEFAULT: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 32px;
+
+  /* Typography */
+  --font-display: var(--font-source-code-pro), "Source Code Pro", monospace;
+  --font-headline: var(--font-wix-madefor-display), "Wix Madefor Display", sans-serif;
+  --font-title: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+  --font-body: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+  --font-label: var(--font-instrument-sans), "Instrument Sans", sans-serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", monospace;
+  --font-mm: var(--font-noto-sans-myanmar), "Noto Sans Myanmar", "Instrument Sans", sans-serif;
+
+  /* Type Scale */
+  --text-display-xl: 4rem;
+  --text-display-xl--line-height: 4.5rem;
+  --text-display-xl--letter-spacing: -1.5px;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-lg: 2.75rem;
+  --text-display-lg--line-height: 3.125rem;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 1.25rem;
+  --text-headline-sm--line-height: 1.75rem;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.125rem;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-lg: 1.75rem;
+  --text-mono-lg--line-height: 2.125rem;
+  --text-mono-lg--letter-spacing: -0.5px;
+  --text-mono-lg--font-weight: 700;
+
+  --text-mono-md: 1rem;
+  --text-mono-md--line-height: 1.375rem;
+  --text-mono-md--font-weight: 600;
+
+  --text-mono-sm: 0.8125rem;
+  --text-mono-sm--line-height: 1.125rem;
+  --text-mono-sm--font-weight: 500;
+
+  /* Transitions */
+  --transition-duration-state-change: 100ms;
+  --transition-duration-surface-enter: 220ms;
+  --transition-duration-surface-exit: 150ms;
+}
+
+.lang-mm {
+  font-family: var(--font-noto-sans-myanmar), "Noto Sans Myanmar", "Instrument Sans", sans-serif;
+}
+
+/* Split-Flap Matrix Mechanical Character Tiles */
+.flap-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.25rem;
+  height: 5.5rem;
+  border-radius: 0.75rem;
+  background: #FFFFFF;
+  border: 1.5px solid #C2D7F5;
+  color: #004EA3;
+  box-shadow: 0 4px 12px -2px rgba(0, 98, 204, 0.12), inset 0 -2px 0 rgba(0, 98, 204, 0.06);
+  font-family: var(--font-source-code-pro), "Source Code Pro", monospace;
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 1;
+  perspective: 400px;
+  overflow: hidden;
+}
+
+.flap-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  background: rgba(0, 98, 204, 0.16);
+  pointer-events: none;
+}
+
+.flap-tile-gold {
+  background: #FFBF00;
+  border: 1.5px solid #E0A800;
+  color: #0D2542;
+  box-shadow: 0 4px 14px -2px rgba(255, 191, 0, 0.35), inset 0 -2px 0 rgba(13, 37, 66, 0.12);
+}
+
+.flap-tile-gold::after {
+  background: rgba(13, 37, 66, 0.16);
+}
+
+.flap-tile-compact {
+  width: 3.5rem;
+  height: 4.5rem;
+  font-size: 2.35rem;
+  border-radius: 0.625rem;
+}
+
+@media (max-width: 640px) {
+  .flap-tile {
+    width: 2.75rem;
+    height: 3.6rem;
+    font-size: 1.9rem;
+    border-radius: 0.5rem;
+  }
+  .flap-tile-compact {
+    width: 2.4rem;
+    height: 3.1rem;
+    font-size: 1.55rem;
+    border-radius: 0.45rem;
+  }
+}
+
+@keyframes splitFlapFlip {
+  0% {
+    transform: rotateX(-85deg);
+    opacity: 0.4;
+  }
+  55% {
+    transform: rotateX(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.flap-animate {
+  animation: splitFlapFlip 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pushUpIn {
+  0% {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.push-up-enter {
+  animation: pushUpIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Shared Light / Dark Mode Theme Overrides matching Stitch theme.css */
+html.dark body,
+html.dark .bg-light-surface,
+html.dark .bg-light-background {
+  background-color: #081426 !important;
+  color: #EDF4FF !important;
+}
+
+html.dark .bg-light-surface-container-lowest {
+  background-color: #0F2038 !important;
+}
+
+html.dark .bg-light-surface-container-low,
+html.dark .bg-light-surface-container-low\/60 {
+  background-color: #152947 !important;
+}
+
+html.dark .bg-light-surface-container,
+html.dark .bg-light-surface-variant {
+  background-color: #1C3458 !important;
+}
+
+html.dark .bg-light-surface-container-high {
+  background-color: #24406B !important;
+}
+
+html.dark .bg-light-secondary-container,
+html.dark .bg-light-secondary-container\/60 {
+  background-color: #1C3458 !important;
+}
+
+html.dark .bg-light-tertiary-container {
+  background-color: #3A300D !important;
+}
+
+html.dark .text-light-on-surface,
+html.dark .text-light-on-background {
+  color: #EDF4FF !important;
+}
+
+html.dark .text-light-on-surface-variant {
+  color: #A8C4E6 !important;
+}
+
+html.dark .text-light-on-secondary-container {
+  color: #EDF4FF !important;
+}
+
+html.dark .text-light-on-tertiary-container {
+  color: #FFF4CC !important;
+}
+
+html.dark .text-deep-burgundy {
+  color: #FFBF00 !important;
+}
+
+html.dark .border-light-outline-variant {
+  border-color: #24406B !important;
+}
+
+html.dark .border-light-outline {
+  border-color: #395B8D !important;
+}
+
+html.dark .bg-light-success-container {
+  background-color: #005323 !important;
+}
+html.dark .text-light-on-success-container {
+  color: #95F8A7 !important;
+}
+
+html.dark .bg-light-warning-container {
+  background-color: #763300 !important;
+}
+html.dark .text-light-on-warning-container {
+  color: #FFDBCA !important;
+}
+
+html.dark .bg-light-error-container {
+  background-color: #93000A !important;
+}
+html.dark .text-light-on-error-container {
+  color: #FFDAD6 !important;
+}
+
+html.dark .flap-tile:not(.flap-tile-gold) {
+  background: #152947 !important;
+  border-color: #395B8D !important;
+  color: #EDF4FF !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #152947 !important;
+  color: #EDF4FF !important;
+  border-color: #24406B !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7C9BC2 !important;
+}
+
+html.dark .hover\:bg-light-surface-container-low:hover {
+  background-color: #1C3458 !important;
+}
+
+html.dark .hover\:text-light-on-surface:hover {
+  color: #EDF4FF !important;
+}
+
+html.dark img[alt="Umbra Bank"] {
+  background-color: #F3F8FF;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+
+/* Print receipt formatting */
+@media print {
+  header, footer, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

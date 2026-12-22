@@ -1,0 +1,273 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Security Helpers ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'linthwin123@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+    function isStaff() {
+      return isVerifiedUser() && (
+        isAdmin() ||
+        exists(/databases/$(database)/documents/users/$(request.auth.uid))
+      );
+    }
+
+    // ---------- Validation Blueprints ----------
+    function isValidBranch(data) {
+      return data.keys().hasAll(['code', 'name', 'region', 'activeCounters', 'totalCounters', 'leadSupervisor', 'status']) &&
+        data.keys().hasOnly(['code', 'name', 'region', 'activeCounters', 'totalCounters', 'leadSupervisor', 'status']) &&
+        data.code is string && data.code.size() >= 2 && data.code.size() <= 16 && data.code.matches('^[A-Z0-9\\-]+$') &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        data.region is string && data.region.size() >= 2 && data.region.size() <= 100 &&
+        data.activeCounters is number && data.activeCounters >= 0 && data.activeCounters <= 200 &&
+        data.totalCounters is number && data.totalCounters >= 1 && data.totalCounters <= 200 &&
+        data.leadSupervisor is string && data.leadSupervisor.size() >= 2 && data.leadSupervisor.size() <= 80 &&
+        data.status in ['Online', 'Maintenance', 'Offline'];
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll(['prefix', 'name', 'kioskTitleEn', 'kioskTitleMm', 'slaTarget', 'assignedCounters', 'kioskStatus']) &&
+        data.keys().hasOnly(['prefix', 'name', 'kioskTitleEn', 'kioskTitleMm', 'kioskDescEn', 'kioskDescMm', 'kioskWait', 'kioskIcon', 'isPriority', 'slaTarget', 'assignedCounters', 'kioskStatus', 'showOnKiosk', 'waitingBase', 'servingBase', 'completedBase', 'avgWait', 'slaStatus']) &&
+        data.prefix is string && data.prefix.size() >= 1 && data.prefix.size() <= 4 && data.prefix.matches('^[A-Z]+$') &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        data.kioskTitleEn is string && data.kioskTitleEn.size() >= 2 && data.kioskTitleEn.size() <= 60 &&
+        data.kioskTitleMm is string && data.kioskTitleMm.size() >= 1 && data.kioskTitleMm.size() <= 120 &&
+        data.slaTarget is string && data.slaTarget.size() >= 2 && data.slaTarget.size() <= 20 &&
+        data.assignedCounters is string && data.assignedCounters.size() >= 1 && data.assignedCounters.size() <= 40 &&
+        data.kioskStatus in ['Visible', 'Priority', 'Hidden'] &&
+        (!('kioskDescEn' in data) || (data.kioskDescEn is string && data.kioskDescEn.size() <= 120)) &&
+        (!('kioskDescMm' in data) || (data.kioskDescMm is string && data.kioskDescMm.size() <= 160)) &&
+        (!('kioskWait' in data) || (data.kioskWait is string && data.kioskWait.size() <= 20)) &&
+        (!('kioskIcon' in data) || (data.kioskIcon is string && data.kioskIcon.size() <= 32)) &&
+        (!('isPriority' in data) || data.isPriority is bool) &&
+        (!('showOnKiosk' in data) || data.showOnKiosk is bool) &&
+        (!('waitingBase' in data) || (data.waitingBase is number && data.waitingBase >= 0)) &&
+        (!('servingBase' in data) || (data.servingBase is number && data.servingBase >= 0)) &&
+        (!('completedBase' in data) || (data.completedBase is number && data.completedBase >= 0)) &&
+        (!('avgWait' in data) || (data.avgWait is string && data.avgWait.size() <= 20)) &&
+        (!('slaStatus' in data) || data.slaStatus in ['Optimal', 'High Load', 'Breached']);
+    }
+
+    function isValidTicket(data) {
+      return data.keys().hasAll(['number', 'prefix', 'service', 'status', 'branchCode', 'issuedAt', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['number', 'prefix', 'service', 'serviceMm', 'status', 'branchCode', 'counter', 'waitTime', 'issuedAt', 'calledAt', 'serviceDuration', 'createdAt', 'updatedAt']) &&
+        data.number is string && data.number.size() >= 3 && data.number.size() <= 16 && data.number.matches('^[A-Z]+-[0-9]{3,5}$') &&
+        data.prefix is string && data.prefix.size() >= 1 && data.prefix.size() <= 4 && data.prefix.matches('^[A-Z]+$') &&
+        data['service'] is string && data['service'].size() >= 2 && data['service'].size() <= 80 &&
+        data.status in ['Waiting', 'Next', 'Transferred', 'Calling', 'Serving', 'Completed', 'No-Show'] &&
+        data.branchCode is string && data.branchCode.size() >= 2 && data.branchCode.size() <= 16 && data.branchCode.matches('^[A-Z0-9\\-]+$') &&
+        data.issuedAt is string && data.issuedAt.size() >= 1 && data.issuedAt.size() <= 24 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        (!('serviceMm' in data) || (data.serviceMm is string && data.serviceMm.size() <= 120)) &&
+        (!('counter' in data) || (data.counter is string && data.counter.size() <= 16)) &&
+        (!('waitTime' in data) || (data.waitTime is string && data.waitTime.size() <= 24)) &&
+        (!('calledAt' in data) || (data.calledAt is string && data.calledAt.size() <= 24)) &&
+        (!('serviceDuration' in data) || (data.serviceDuration is string && data.serviceDuration.size() <= 24));
+    }
+
+    function isValidCounter(data) {
+      return data.keys().hasAll(['counter', 'label', 'status', 'ticket', 'updatedAt']) &&
+        data.keys().hasOnly(['counter', 'label', 'status', 'ticket', 'prefixLabel', 'staffName', 'updatedAt']) &&
+        data.counter is string && data.counter.size() >= 1 && data.counter.size() <= 8 &&
+        data.label is string && data.label.size() >= 1 && data.label.size() <= 40 &&
+        data.status in ['serving', 'calling', 'ready', 'break'] &&
+        data.ticket is string && data.ticket.size() >= 1 && data.ticket.size() <= 16 &&
+        data.updatedAt is timestamp &&
+        (!('prefixLabel' in data) || (data.prefixLabel is string && data.prefixLabel.size() <= 32)) &&
+        (!('staffName' in data) || (data.staffName is string && data.staffName.size() <= 80));
+    }
+
+    function isValidHistoryRecord(data) {
+      return data.keys().hasAll(['ticket', 'service', 'calledAt', 'waitTime', 'serviceDuration', 'outcome', 'counter', 'teller', 'ownerId', 'createdAt']) &&
+        data.keys().hasOnly(['ticket', 'service', 'calledAt', 'waitTime', 'serviceDuration', 'outcome', 'counter', 'teller', 'ownerId', 'createdAt']) &&
+        data.ticket is string && data.ticket.size() >= 3 && data.ticket.size() <= 16 &&
+        data['service'] is string && data['service'].size() >= 2 && data['service'].size() <= 120 &&
+        data.calledAt is string && data.calledAt.size() >= 1 && data.calledAt.size() <= 24 &&
+        data.waitTime is string && data.waitTime.size() >= 1 && data.waitTime.size() <= 24 &&
+        data.serviceDuration is string && data.serviceDuration.size() >= 1 && data.serviceDuration.size() <= 24 &&
+        data.outcome in ['Completed', 'Transferred', 'No-Show'] &&
+        data.counter is string && data.counter.size() >= 1 && data.counter.size() <= 16 &&
+        data.teller is string && data.teller.size() >= 2 && data.teller.size() <= 80 &&
+        data.ownerId is string && data.ownerId == request.auth.uid &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidStaffDirectoryEntry(data) {
+      return data.keys().hasAll(['name', 'role', 'branchCode', 'branchName', 'counter', 'status']) &&
+        data.keys().hasOnly(['name', 'role', 'branchCode', 'branchName', 'counter', 'status']) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        data.role in ['Teller', 'Branch Supervisor', 'System Admin'] &&
+        data.branchCode is string && data.branchCode.size() >= 2 && data.branchCode.size() <= 16 &&
+        data.branchName is string && data.branchName.size() >= 2 && data.branchName.size() <= 80 &&
+        data.counter is string && data.counter.size() >= 1 && data.counter.size() <= 32 &&
+        data.status in ['Active', 'On Break', 'Offline'];
+    }
+
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'branchCode', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'branchCode', 'updatedAt']) &&
+        data.uid is string && data.uid == uid &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+        data.role in ['teller', 'admin'] &&
+        data.branchCode is string && data.branchCode.size() >= 2 && data.branchCode.size() <= 16 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['action', 'actor', 'branchCode', 'time', 'ownerId', 'createdAt']) &&
+        data.keys().hasOnly(['action', 'highlight', 'actor', 'branchCode', 'time', 'ownerId', 'createdAt']) &&
+        data.action is string && data.action.size() >= 4 && data.action.size() <= 240 &&
+        data.actor is string && data.actor.size() >= 2 && data.actor.size() <= 80 &&
+        data.branchCode is string && data.branchCode.size() >= 2 && data.branchCode.size() <= 16 &&
+        data.time is string && data.time.size() >= 1 && data.time.size() <= 24 &&
+        data.ownerId is string && data.ownerId == request.auth.uid &&
+        data.createdAt is timestamp &&
+        (!('highlight' in data) || (data.highlight is string && data.highlight.size() <= 80));
+    }
+
+    // ---------- Collections ----------
+    // Non-PII branch locations readable by kiosk & displays; writable by admins
+    match /branches/{branchId} {
+      allow get: if isValidId(branchId);
+      allow list: if resource.data.status in ['Online', 'Maintenance', 'Offline'] && request.query.limit <= 50;
+      allow create: if isValidId(branchId) && isValidBranch(incoming()) && isAdmin();
+      allow update: if isValidId(branchId) && isValidBranch(incoming()) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'region', 'activeCounters', 'totalCounters', 'leadSupervisor', 'status']);
+      allow delete: if isValidId(branchId) && isAdmin();
+    }
+
+    // Non-PII service categories synced with Customer Kiosk
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if resource.data.kioskStatus in ['Visible', 'Priority', 'Hidden'] && request.query.limit <= 50;
+      allow create: if isValidId(serviceId) && isValidService(incoming()) && isAdmin();
+      allow update: if isValidId(serviceId) && isValidService(incoming()) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'kioskTitleEn', 'kioskTitleMm', 'kioskDescEn', 'kioskDescMm', 'kioskWait', 'kioskIcon', 'isPriority', 'slaTarget', 'assignedCounters', 'kioskStatus', 'showOnKiosk', 'waitingBase', 'servingBase', 'completedBase', 'avgWait', 'slaStatus']);
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    // Queue tickets (non-PII): public kiosk can read & issue Waiting tickets; verified staff/admin advance states
+    match /tickets/{ticketId} {
+      allow get: if isValidId(ticketId);
+      allow list: if resource.data.branchCode is string && request.query.limit <= 100;
+      allow create: if isValidId(ticketId) &&
+        isValidTicket(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (incoming().status in ['Waiting', 'Next']) ||
+          isStaff()
+        );
+      allow update: if isValidId(ticketId) &&
+        isValidTicket(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().number == existing().number &&
+        incoming().prefix == existing().prefix &&
+        incoming().branchCode == existing().branchCode &&
+        (
+          isAdmin() ||
+          (
+            isStaff() &&
+            !(existing().status in ['Completed', 'No-Show']) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'counter', 'calledAt', 'serviceDuration', 'service', 'waitTime', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(ticketId) && isAdmin();
+    }
+
+    // Live lobby counter cards (non-PII)
+    match /counters/{counterId} {
+      allow get: if isValidId(counterId);
+      allow list: if resource.data.status in ['serving', 'calling', 'ready', 'break'] && request.query.limit <= 50;
+      allow create: if isValidId(counterId) && isValidCounter(incoming()) && incoming().updatedAt == request.time && isStaff();
+      allow update: if isValidId(counterId) && isValidCounter(incoming()) && incoming().updatedAt == request.time && isStaff() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['label', 'status', 'ticket', 'prefixLabel', 'staffName', 'updatedAt']);
+      allow delete: if isValidId(counterId) && isAdmin();
+    }
+
+    // Immutable teller service history
+    match /history/{recordId} {
+      allow get: if isValidId(recordId) && isStaff();
+      allow list: if isStaff() && resource.data.outcome in ['Completed', 'Transferred', 'No-Show'] && request.query.limit <= 100;
+      allow create: if isValidId(recordId) && isStaff() && isValidHistoryRecord(incoming()) && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Non-PII staff roster shown in Admin Branches & Users
+    match /staffDirectory/{staffId} {
+      allow get: if isValidId(staffId) && isStaff();
+      allow list: if isStaff() && resource.data.branchCode is string && request.query.limit <= 100;
+      allow create: if isValidId(staffId) && isAdmin() && isValidStaffDirectoryEntry(incoming());
+      allow update: if isValidId(staffId) && isAdmin() && isValidStaffDirectoryEntry(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'branchCode', 'branchName', 'counter', 'status']);
+      allow delete: if isValidId(staffId) && isAdmin();
+    }
+
+    // Private authenticated user profile containing PII email (strictly owner or admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() && resource.data.uid is string;
+      allow create: if isValidId(userId) &&
+        isVerifiedUser() &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().updatedAt == request.time &&
+        (incoming().role == 'teller' || isAdmin());
+      allow update: if isValidId(userId) &&
+        isVerifiedUser() &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().updatedAt == request.time &&
+        (
+          (isOwner(userId) && incoming().role == existing().role && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'branchCode', 'email', 'updatedAt'])) ||
+          isAdmin()
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Append-only audit logs
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isStaff();
+      allow list: if isStaff() && resource.data.branchCode is string && request.query.limit <= 100;
+      allow create: if isValidId(logId) && isStaff() && isValidAuditLog(incoming()) && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Trusted admin marker collection
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+  }
+}

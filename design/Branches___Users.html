@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Branches &amp; Users — BQMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3224bf3cc2507e82===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-burgundy': '#0062CC',
+        'on-deep-burgundy': '#FFFFFF',
+        'rich-claret': '#004EA3',
+        'warm-taupe': '#C2D7F5',
+        'warm-champagne': '#E1EDFF',
+        'warm-ivory': '#F3F8FF',
+        'amber-accent': '#FFBF00',
+        'on-amber-accent': '#0D2542',
+        'light-primary': '#0062CC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#004EA3',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#004EA3',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4EFFF',
+        'light-on-secondary-container': '#0062CC',
+        'light-tertiary': '#FFBF00',
+        'light-on-tertiary': '#0D2542',
+        'light-tertiary-container': '#E1EDFF',
+        'light-on-tertiary-container': '#1B5E9E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-background': '#F3F8FF',
+        'light-on-background': '#1B5E9E',
+        'light-surface': '#F3F8FF',
+        'light-surface-dim': '#E1EDFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF2FF',
+        'light-surface-container': '#E1EDFF',
+        'light-surface-container-high': '#D4E4FF',
+        'light-surface-container-highest': '#C5DAFF',
+        'light-on-surface': '#1B5E9E',
+        'light-surface-variant': '#E1EDFF',
+        'light-on-surface-variant': '#3E6E9E',
+        'light-outline': '#6C8DB5',
+        'light-outline-variant': '#C2D7F5',
+        'light-inverse-surface': '#0D2542',
+        'light-inverse-on-surface': '#F3F8FF',
+        'light-inverse-primary': '#FFBF00',
+        'dark-primary': '#4DA3FF',
+        'dark-on-primary': '#081426',
+        'dark-primary-container': '#004EA3',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFBF00',
+        'dark-on-secondary': '#081426',
+        'dark-secondary-container': '#1C3458',
+        'dark-on-secondary-container': '#EDF4FF',
+        'dark-tertiary': '#FFBF00',
+        'dark-on-tertiary': '#081426',
+        'dark-tertiary-container': '#3A300D',
+        'dark-on-tertiary-container': '#FFF4CC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-background': '#081426',
+        'dark-on-background': '#EDF4FF',
+        'dark-surface': '#081426',
+        'dark-surface-dim': '#081426',
+        'dark-surface-bright': '#1C3458',
+        'dark-surface-container-lowest': '#06101E',
+        'dark-surface-container-low': '#0F2038',
+        'dark-surface-container': '#152947',
+        'dark-surface-container-high': '#1C3458',
+        'dark-surface-container-highest': '#24406B',
+        'dark-on-surface': '#EDF4FF',
+        'dark-surface-variant': '#24406B',
+        'dark-on-surface-variant': '#A8C4E6',
+        'dark-outline': '#5D80AB',
+        'dark-outline-variant': '#24406B',
+        'dark-inverse-surface': '#EDF4FF',
+        'dark-inverse-on-surface': '#081426',
+        'dark-inverse-primary': '#0062CC',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Code Pro"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="9f9740ebdc52c73e===../../theme.css">/* Shared Light / Dark Mode Theme Overrides for BQMS (Azure Blue #0062CC & Attention Gold #FFBF00) */
+html.dark body,
+html.dark .bg-light-surface,
+html.dark .bg-light-background {
+  background-color: #081426 !important;
+  color: #EDF4FF !important;
+}
+
+html.dark .bg-light-surface-container-lowest {
+  background-color: #0F2038 !important;
+}
+
+html.dark .bg-light-surface-container-low,
+html.dark .bg-light-surface-container-low\/60 {
+  background-color: #152947 !important;
+}
+
+html.dark .bg-light-surface-container,
+html.dark .bg-light-surface-variant {
+  background-color: #1C3458 !important;
+}
+
+html.dark .bg-light-surface-container-high {
+  background-color: #24406B !important;
+}
+
+html.dark .bg-light-secondary-container,
+html.dark .bg-light-secondary-container\/60 {
+  background-color: #1C3458 !important;
+}
+
+html.dark .bg-light-tertiary-container {
+  background-color: #3A300D !important;
+}
+
+html.dark .text-light-on-surface,
+html.dark .text-light-on-background {
+  color: #EDF4FF !important;
+}
+
+html.dark .text-light-on-surface-variant {
+  color: #A8C4E6 !important;
+}
+
+html.dark .text-light-on-secondary-container {
+  color: #EDF4FF !important;
+}
+
+html.dark .text-light-on-tertiary-container {
+  color: #FFF4CC !important;
+}
+
+html.dark .text-deep-burgundy {
+  color: #FFBF00 !important;
+}
+
+html.dark .border-light-outline-variant {
+  border-color: #24406B !important;
+}
+
+html.dark .border-light-outline {
+  border-color: #395B8D !important;
+}
+
+html.dark .bg-light-success-container {
+  background-color: #005323 !important;
+}
+html.dark .text-light-on-success-container {
+  color: #95F8A7 !important;
+}
+
+html.dark .bg-light-warning-container {
+  background-color: #763300 !important;
+}
+html.dark .text-light-on-warning-container {
+  color: #FFDBCA !important;
+}
+
+html.dark .bg-light-error-container {
+  background-color: #93000A !important;
+}
+html.dark .text-light-on-error-container {
+  color: #FFDAD6 !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #152947 !important;
+  color: #EDF4FF !important;
+  border-color: #24406B !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7C9BC2 !important;
+}
+
+html.dark .hover\:bg-light-surface-container-low:hover {
+  background-color: #1C3458 !important;
+}
+
+html.dark .hover\:text-light-on-surface:hover {
+  color: #EDF4FF !important;
+}
+
+html.dark img[alt="Umbra Bank"] {
+  background-color: #F3F8FF;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Shared Staff Sidebar -->
+    <aside class="w-full lg:w-64 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg shrink-0">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxk8HWat6mRqKRNWV9GFL0IzELaTVinrFVhOk0xJOAZaWwDAT3gJrHYg3mlKZgltm8AhkhSebctNOPvNlmSgNF4MIHlm43jUDGLIrXcddFFw4yhmow81y_iswippCzB758FOiTj-wtMaMIJEFugbO1DadHUkQHImQTat717flJ70I0qYTVoeW92pkQZw78Q1E3yWWbeR-xbHh8yWAIT4q2PwKhe0LQsnZM5AoqwhbyopHgIUWJx0Kktg54-wAsGuSpJu8k1zEbL_vJrA" alt="Umbra Bank" class="h-20 w-auto object-contain self-start" data-stitch-original-src="87150857fae197f5===../../images/umbra-logo-horizontal-blue-gold.png">
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">BQMS · Admin &amp; Monitoring</p>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../admin-monitoring/AdminMonitoringAnalytics.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">Queue Monitoring</span>
+          </a>
+          <a href="../admin-branches-users/BranchesUsers.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">domain</span>
+            <span data-design-text-token="label-lg">Branches &amp; Users</span>
+          </a>
+          <a href="../admin-services-counters/ServicesCounters.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Services &amp; Counters</span>
+          </a>
+          <a href="../admin-reports-analytics/ReportsAnalytics.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Reports &amp; Analytics</span>
+          </a>
+          <a href="../admin-audit-logs/AuditLogs.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Audit Logs</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div>
+          <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">U Kyaw Zin</p>
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Branch Supervisor · RBAC</p>
+        </div>
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-light-success" title="Live Telemetry" aria-label="Live telemetry connected"></span>
+      </div>
+    </aside>
+
+    <!-- Main Admin Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Branches &amp; User Access</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Branch directory &amp; RBAC staff assignments · Dec 21, 2026</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <select aria-label="Filter by role" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2 font-label text-label-lg text-light-on-surface focus:border-deep-burgundy focus:ring-deep-burgundy">
+            <option>All Roles (RBAC)</option>
+            <option>Branch Supervisor</option>
+            <option>Teller</option>
+            <option>System Admin</option>
+          </select>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-deep-burgundy text-on-deep-burgundy font-label text-label-lg hover:bg-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Add Staff User</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- 3 KPI Summary Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xl items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)] flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Active Branches</h2>
+              <span class="material-symbols-outlined text-deep-burgundy text-[20px]" aria-hidden="true">domain</span>
+            </header>
+            <p class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">03</p>
+            <p class="font-body text-body-md text-light-success" data-design-text-token="body-md">All nodes synced via Socket.IO</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)] flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Registered Staff</h2>
+              <span class="material-symbols-outlined text-deep-burgundy text-[20px]" aria-hidden="true">group</span>
+            </header>
+            <p class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">42</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">28 Tellers · 08 Supervisors · 06 Admins</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)] flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Online Tellers</h2>
+              <span class="material-symbols-outlined text-light-success text-[20px]" aria-hidden="true">verified_user</span>
+            </header>
+            <p class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">19 / 20</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Across 20 configured counters</p>
+          </article>
+        </section>
+
+        <!-- Branch Directory Table -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Branch Directory</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">03 Active Locations</span>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Code</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Branch Name</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Region</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Active Counters</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Lead Supervisor</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-deep-burgundy tabular-nums"><span data-design-text-token="mono-md">YGN-01</span></td>
+                  <td class="px-gutter-lg py-4 font-title text-title-md text-light-on-surface"><span data-design-text-token="title-md">Yangon Main Branch</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Kyauktada, Yangon</span></td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">07 / 08</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">U Kyaw Zin</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Online</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-deep-burgundy tabular-nums"><span data-design-text-token="mono-md">MDY-01</span></td>
+                  <td class="px-gutter-lg py-4 font-title text-title-md text-light-on-surface"><span data-design-text-token="title-md">Mandalay Central Branch</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Chanayethazan, Mandalay</span></td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">06 / 06</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">Daw Su Myat</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Online</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-deep-burgundy tabular-nums"><span data-design-text-token="mono-md">NPT-01</span></td>
+                  <td class="px-gutter-lg py-4 font-title text-title-md text-light-on-surface"><span data-design-text-token="title-md">Naypyidaw Branch</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Zabuthiri, Naypyidaw</span></td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">06 / 06</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface"><span data-design-text-token="body-md">U Thura Aung</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Online</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Staff & RBAC Directory Table -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Staff &amp; RBAC Assignments</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Yangon Main Branch</span>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Staff Member</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">RBAC Role</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Assigned Branch</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Counter</span></th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant"><span data-design-text-token="label-sm">Session Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-4 font-title text-title-md text-light-on-surface"><span data-design-text-token="title-md">Daw Aye Myat</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Teller</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Yangon Main Branch</span></td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">Counter 03</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-4 font-title text-title-md text-light-on-surface"><span data-design-text-token="title-md">U Kyaw Zin</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-deep-burgundy text-on-deep-burgundy font-label text-label-sm" data-design-text-token="label-sm">Branch Supervisor</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Yangon Main Branch</span></td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-md">All Counters</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-4 font-title text-title-md text-light-on-surface"><span data-design-text-token="title-md">Ma Hnin Wai</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Teller</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Yangon Main Branch</span></td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">Counter 05</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-lg py-4 font-title text-title-md text-light-on-surface"><span data-design-text-token="title-md">Ko Min Thu</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Teller</span></td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface-variant"><span data-design-text-token="body-md">Yangon Main Branch</span></td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums"><span data-design-text-token="mono-md">Counter 06</span></td>
+                  <td class="px-gutter-lg py-4"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">On Break</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+  <script>
+  }
+    syncThemeButton();
+  </script>
+
+
+</body></html>

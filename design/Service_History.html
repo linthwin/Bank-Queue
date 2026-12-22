@@ -1,0 +1,574 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service History — Teller Operations BQMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3224bf3cc2507e82===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-burgundy': '#0062CC',
+        'on-deep-burgundy': '#FFFFFF',
+        'rich-claret': '#004EA3',
+        'warm-taupe': '#C2D7F5',
+        'warm-champagne': '#E1EDFF',
+        'warm-ivory': '#F3F8FF',
+        'amber-accent': '#FFBF00',
+        'on-amber-accent': '#0D2542',
+        'light-primary': '#0062CC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#004EA3',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#004EA3',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4EFFF',
+        'light-on-secondary-container': '#0062CC',
+        'light-tertiary': '#FFBF00',
+        'light-on-tertiary': '#0D2542',
+        'light-tertiary-container': '#E1EDFF',
+        'light-on-tertiary-container': '#1B5E9E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-background': '#F3F8FF',
+        'light-on-background': '#1B5E9E',
+        'light-surface': '#F3F8FF',
+        'light-surface-dim': '#E1EDFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF2FF',
+        'light-surface-container': '#E1EDFF',
+        'light-surface-container-high': '#D4E4FF',
+        'light-surface-container-highest': '#C5DAFF',
+        'light-on-surface': '#1B5E9E',
+        'light-surface-variant': '#E1EDFF',
+        'light-on-surface-variant': '#3E6E9E',
+        'light-outline': '#6C8DB5',
+        'light-outline-variant': '#C2D7F5',
+        'light-inverse-surface': '#0D2542',
+        'light-inverse-on-surface': '#F3F8FF',
+        'light-inverse-primary': '#FFBF00',
+        'dark-primary': '#4DA3FF',
+        'dark-on-primary': '#081426',
+        'dark-primary-container': '#004EA3',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFBF00',
+        'dark-on-secondary': '#081426',
+        'dark-secondary-container': '#1C3458',
+        'dark-on-secondary-container': '#EDF4FF',
+        'dark-tertiary': '#FFBF00',
+        'dark-on-tertiary': '#081426',
+        'dark-tertiary-container': '#3A300D',
+        'dark-on-tertiary-container': '#FFF4CC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-background': '#081426',
+        'dark-on-background': '#EDF4FF',
+        'dark-surface': '#081426',
+        'dark-surface-dim': '#081426',
+        'dark-surface-bright': '#1C3458',
+        'dark-surface-container-lowest': '#06101E',
+        'dark-surface-container-low': '#0F2038',
+        'dark-surface-container': '#152947',
+        'dark-surface-container-high': '#1C3458',
+        'dark-surface-container-highest': '#24406B',
+        'dark-on-surface': '#EDF4FF',
+        'dark-surface-variant': '#24406B',
+        'dark-on-surface-variant': '#A8C4E6',
+        'dark-outline': '#5D80AB',
+        'dark-outline-variant': '#24406B',
+        'dark-inverse-surface': '#EDF4FF',
+        'dark-inverse-on-surface': '#081426',
+        'dark-inverse-primary': '#0062CC',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Code Pro"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="9f9740ebdc52c73e===../../theme.css">/* Shared Light / Dark Mode Theme Overrides for BQMS (Azure Blue #0062CC & Attention Gold #FFBF00) */
+html.dark body,
+html.dark .bg-light-surface,
+html.dark .bg-light-background {
+  background-color: #081426 !important;
+  color: #EDF4FF !important;
+}
+
+html.dark .bg-light-surface-container-lowest {
+  background-color: #0F2038 !important;
+}
+
+html.dark .bg-light-surface-container-low,
+html.dark .bg-light-surface-container-low\/60 {
+  background-color: #152947 !important;
+}
+
+html.dark .bg-light-surface-container,
+html.dark .bg-light-surface-variant {
+  background-color: #1C3458 !important;
+}
+
+html.dark .bg-light-surface-container-high {
+  background-color: #24406B !important;
+}
+
+html.dark .bg-light-secondary-container,
+html.dark .bg-light-secondary-container\/60 {
+  background-color: #1C3458 !important;
+}
+
+html.dark .bg-light-tertiary-container {
+  background-color: #3A300D !important;
+}
+
+html.dark .text-light-on-surface,
+html.dark .text-light-on-background {
+  color: #EDF4FF !important;
+}
+
+html.dark .text-light-on-surface-variant {
+  color: #A8C4E6 !important;
+}
+
+html.dark .text-light-on-secondary-container {
+  color: #EDF4FF !important;
+}
+
+html.dark .text-light-on-tertiary-container {
+  color: #FFF4CC !important;
+}
+
+html.dark .text-deep-burgundy {
+  color: #FFBF00 !important;
+}
+
+html.dark .border-light-outline-variant {
+  border-color: #24406B !important;
+}
+
+html.dark .border-light-outline {
+  border-color: #395B8D !important;
+}
+
+html.dark .bg-light-success-container {
+  background-color: #005323 !important;
+}
+html.dark .text-light-on-success-container {
+  color: #95F8A7 !important;
+}
+
+html.dark .bg-light-warning-container {
+  background-color: #763300 !important;
+}
+html.dark .text-light-on-warning-container {
+  color: #FFDBCA !important;
+}
+
+html.dark .bg-light-error-container {
+  background-color: #93000A !important;
+}
+html.dark .text-light-on-error-container {
+  color: #FFDAD6 !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #152947 !important;
+  color: #EDF4FF !important;
+  border-color: #24406B !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7C9BC2 !important;
+}
+
+html.dark .hover\:bg-light-surface-container-low:hover {
+  background-color: #1C3458 !important;
+}
+
+html.dark .hover\:text-light-on-surface:hover {
+  color: #EDF4FF !important;
+}
+
+html.dark img[alt="Umbra Bank"] {
+  background-color: #F3F8FF;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Shared Staff Sidebar -->
+    <aside class="w-full lg:w-64 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg shrink-0">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex flex-col gap-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxk8HWat6mRqKRNWV9GFL0IzELaTVinrFVhOk0xJOAZaWwDAT3gJrHYg3mlKZgltm8AhkhSebctNOPvNlmSgNF4MIHlm43jUDGLIrXcddFFw4yhmow81y_iswippCzB758FOiTj-wtMaMIJEFugbO1DadHUkQHImQTat717flJ70I0qYTVoeW92pkQZw78Q1E3yWWbeR-xbHh8yWAIT4q2PwKhe0LQsnZM5AoqwhbyopHgIUWJx0Kktg54-wAsGuSpJu8k1zEbL_vJrA" alt="Umbra Bank" class="h-20 w-auto object-contain self-start" data-stitch-original-src="87150857fae197f5===../../images/umbra-logo-horizontal-blue-gold.png">
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">BQMS · Teller Operations</p>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Teller navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../teller-operations/TellerOperationsDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-lg">Teller Console</span>
+          </a>
+          <a href="../realtime-queue-display/RealTimeQueueDisplay.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tv</span>
+            <span data-design-text-token="label-lg">Queue Display</span>
+          </a>
+          <a href="../teller-service-history/ServiceHistory.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Service History</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Teller Identity -->
+      <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div>
+          <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Daw Aye Myat</p>
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Counter 03 · Yangon Main</p>
+        </div>
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-light-success" title="Socket.IO Connected" aria-label="Live Socket.IO connected"></span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Service History</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Completed, transferred, and skipped tickets · Counter 03 · Dec 21, 2026</p>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Counter 03 Open</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- History Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- KPI Strip -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-xl items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)] flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Tickets Served Today</h2>
+              <span class="material-symbols-outlined text-light-success text-[20px]" aria-hidden="true">task_alt</span>
+            </header>
+            <div>
+              <p class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">38</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">35 completed · 2 skipped · 1 transferred</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)] flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Avg Service Duration</h2>
+              <span class="material-symbols-outlined text-deep-burgundy text-[20px]" aria-hidden="true">timer</span>
+            </header>
+            <div>
+              <p class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">05m 12s</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">48s faster than 06m 00s SLA</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)] flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">SLA Compliance</h2>
+              <span class="material-symbols-outlined text-deep-burgundy text-[20px]" aria-hidden="true">verified</span>
+            </header>
+            <div>
+              <p class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">94.7%</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">36 of 38 within target window</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Filter & Search Bar -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Transaction Log</h2>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <input id="history-search" type="search" oninput="filterHistory()" placeholder="Search ticket (e.g. A-041)" class="px-gutter-md py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-deep-burgundy focus:ring-deep-burgundy">
+              <select id="outcome-filter" onchange="filterHistory()" class="px-gutter-md py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-deep-burgundy focus:ring-deep-burgundy">
+                <option value="all">All Outcomes</option>
+                <option value="Completed">Completed</option>
+                <option value="Transferred">Transferred</option>
+                <option value="No-Show">No-Show</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)]">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm">Ticket</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm">Service Category</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm">Called At</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm">Wait Time</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm">Service Duration</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <span data-design-text-token="label-sm">Outcome</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody" class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low" data-ticket="A-041" data-outcome="Completed">
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-deep-burgundy tabular-nums">
+                    <span data-design-text-token="mono-md">A-041</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Cash Deposit &amp; Withdrawal</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">09:31 AM</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">03m 12s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface tabular-nums">
+                    <span data-design-text-token="mono-sm">04m 48s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low" data-ticket="A-040" data-outcome="Completed">
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-deep-burgundy tabular-nums">
+                    <span data-design-text-token="mono-md">A-040</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Cash Deposit &amp; Withdrawal</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">09:24 AM</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">04m 05s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface tabular-nums">
+                    <span data-design-text-token="mono-sm">05m 36s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low" data-ticket="B-015" data-outcome="Transferred">
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="mono-md">B-015</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Account Opening &amp; KYC (To Counter 02)</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">09:18 AM</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">02m 40s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface tabular-nums">
+                    <span data-design-text-token="mono-sm">01m 52s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Transferred</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low" data-ticket="A-039" data-outcome="No-Show">
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums">
+                    <span data-design-text-token="mono-md">A-039</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Cash Deposit &amp; Withdrawal</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">09:14 AM</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">05m 10s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">—</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">No-Show</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low" data-ticket="A-038" data-outcome="Completed">
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-deep-burgundy tabular-nums">
+                    <span data-design-text-token="mono-md">A-038</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Cash Deposit &amp; Withdrawal</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">09:05 AM</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">03m 48s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface tabular-nums">
+                    <span data-design-text-token="mono-sm">05m 18s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low" data-ticket="A-037" data-outcome="Completed">
+                  <td class="px-gutter-lg py-4 font-mono text-mono-md text-deep-burgundy tabular-nums">
+                    <span data-design-text-token="mono-md">A-037</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-light-on-surface">
+                    <span data-design-text-token="body-md">Cash Deposit &amp; Withdrawal</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">08:56 AM</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span data-design-text-token="mono-sm">02m 55s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface tabular-nums">
+                    <span data-design-text-token="mono-sm">04m 22s</span>
+                  </td>
+                  <td class="px-gutter-lg py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function filterHistory() {
+      const query = document.getElementById('history-search').value.trim().toLowerCase();
+      const outcome = document.getElementById('outcome-filter').value;
+      const rows = document.querySelectorAll('#history-tbody tr');
+
+      rows.forEach((row) => {
+        const ticket = row.getAttribute('data-ticket').toLowerCase();
+        const rowOutcome = row.getAttribute('data-outcome');
+        const matchesQuery = !query || ticket.includes(query);
+        const matchesOutcome = outcome === 'all' || rowOutcome === outcome;
+        row.hidden = !(matchesQuery && matchesOutcome);
+      });
+    }
+  }
+    syncThemeButton();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Queue Display — BQMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3224bf3cc2507e82===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-burgundy': '#0062CC',
+        'on-deep-burgundy': '#FFFFFF',
+        'rich-claret': '#004EA3',
+        'warm-taupe': '#C2D7F5',
+        'warm-champagne': '#E1EDFF',
+        'warm-ivory': '#F3F8FF',
+        'amber-accent': '#FFBF00',
+        'on-amber-accent': '#0D2542',
+        'light-primary': '#0062CC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#004EA3',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#004EA3',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4EFFF',
+        'light-on-secondary-container': '#0062CC',
+        'light-tertiary': '#FFBF00',
+        'light-on-tertiary': '#0D2542',
+        'light-tertiary-container': '#E1EDFF',
+        'light-on-tertiary-container': '#1B5E9E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'light-background': '#F3F8FF',
+        'light-on-background': '#1B5E9E',
+        'light-surface': '#F3F8FF',
+        'light-surface-dim': '#E1EDFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF2FF',
+        'light-surface-container': '#E1EDFF',
+        'light-surface-container-high': '#D4E4FF',
+        'light-surface-container-highest': '#C5DAFF',
+        'light-on-surface': '#1B5E9E',
+        'light-surface-variant': '#E1EDFF',
+        'light-on-surface-variant': '#3E6E9E',
+        'light-outline': '#6C8DB5',
+        'light-outline-variant': '#C2D7F5',
+        'light-inverse-surface': '#0D2542',
+        'light-inverse-on-surface': '#F3F8FF',
+        'light-inverse-primary': '#FFBF00',
+        'dark-primary': '#4DA3FF',
+        'dark-on-primary': '#081426',
+        'dark-primary-container': '#004EA3',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFBF00',
+        'dark-on-secondary': '#081426',
+        'dark-secondary-container': '#1C3458',
+        'dark-on-secondary-container': '#EDF4FF',
+        'dark-tertiary': '#FFBF00',
+        'dark-on-tertiary': '#081426',
+        'dark-tertiary-container': '#3A300D',
+        'dark-on-tertiary-container': '#FFF4CC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+        'dark-background': '#081426',
+        'dark-on-background': '#EDF4FF',
+        'dark-surface': '#081426',
+        'dark-surface-dim': '#081426',
+        'dark-surface-bright': '#1C3458',
+        'dark-surface-container-lowest': '#06101E',
+        'dark-surface-container-low': '#0F2038',
+        'dark-surface-container': '#152947',
+        'dark-surface-container-high': '#1C3458',
+        'dark-surface-container-highest': '#24406B',
+        'dark-on-surface': '#EDF4FF',
+        'dark-surface-variant': '#24406B',
+        'dark-on-surface-variant': '#A8C4E6',
+        'dark-outline': '#5D80AB',
+        'dark-outline-variant': '#24406B',
+        'dark-inverse-surface': '#EDF4FF',
+        'dark-inverse-on-surface': '#081426',
+        'dark-inverse-primary': '#0062CC',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Code Pro"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '72px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="9f9740ebdc52c73e===../../theme.css">/* Shared Light / Dark Mode Theme Overrides for BQMS (Azure Blue #0062CC & Attention Gold #FFBF00) */
+html.dark body,
+html.dark .bg-light-surface,
+html.dark .bg-light-background {
+  background-color: #081426 !important;
+  color: #EDF4FF !important;
+}
+
+html.dark .bg-light-surface-container-lowest {
+  background-color: #0F2038 !important;
+}
+
+html.dark .bg-light-surface-container-low,
+html.dark .bg-light-surface-container-low\/60 {
+  background-color: #152947 !important;
+}
+
+html.dark .bg-light-surface-container,
+html.dark .bg-light-surface-variant {
+  background-color: #1C3458 !important;
+}
+
+html.dark .bg-light-surface-container-high {
+  background-color: #24406B !important;
+}
+
+html.dark .bg-light-secondary-container,
+html.dark .bg-light-secondary-container\/60 {
+  background-color: #1C3458 !important;
+}
+
+html.dark .bg-light-tertiary-container {
+  background-color: #3A300D !important;
+}
+
+html.dark .text-light-on-surface,
+html.dark .text-light-on-background {
+  color: #EDF4FF !important;
+}
+
+html.dark .text-light-on-surface-variant {
+  color: #A8C4E6 !important;
+}
+
+html.dark .text-light-on-secondary-container {
+  color: #EDF4FF !important;
+}
+
+html.dark .text-light-on-tertiary-container {
+  color: #FFF4CC !important;
+}
+
+html.dark .text-deep-burgundy {
+  color: #FFBF00 !important;
+}
+
+html.dark .border-light-outline-variant {
+  border-color: #24406B !important;
+}
+
+html.dark .border-light-outline {
+  border-color: #395B8D !important;
+}
+
+html.dark .bg-light-success-container {
+  background-color: #005323 !important;
+}
+html.dark .text-light-on-success-container {
+  color: #95F8A7 !important;
+}
+
+html.dark .bg-light-warning-container {
+  background-color: #763300 !important;
+}
+html.dark .text-light-on-warning-container {
+  color: #FFDBCA !important;
+}
+
+html.dark .bg-light-error-container {
+  background-color: #93000A !important;
+}
+html.dark .text-light-on-error-container {
+  color: #FFDAD6 !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark select,
+html.dark textarea {
+  background-color: #152947 !important;
+  color: #EDF4FF !important;
+  border-color: #24406B !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7C9BC2 !important;
+}
+
+html.dark .hover\:bg-light-surface-container-low:hover {
+  background-color: #1C3458 !important;
+}
+
+html.dark .hover\:text-light-on-surface:hover {
+  color: #EDF4FF !important;
+}
+
+html.dark img[alt="Umbra Bank"] {
+  background-color: #F3F8FF;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+
+    /* Split-Flap Matrix Mechanical Character Tiles */
+    .flap-tile {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 4.25rem;
+      height: 5.5rem;
+      border-radius: 0.75rem;
+      background: #FFFFFF;
+      border: 1.5px solid #C2D7F5;
+      color: #004EA3;
+      box-shadow: 0 4px 12px -2px rgba(0, 98, 204, 0.12), inset 0 -2px 0 rgba(0, 98, 204, 0.06);
+      font-family: 'Source Code Pro', monospace;
+      font-weight: 700;
+      font-size: 3rem;
+      line-height: 1;
+      perspective: 400px;
+      overflow: hidden;
+    }
+    .flap-tile::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1.5px;
+      background: rgba(0, 98, 204, 0.16);
+      pointer-events: none;
+    }
+    .flap-tile-gold {
+      background: #FFBF00;
+      border: 1.5px solid #E0A800;
+      color: #0D2542;
+      box-shadow: 0 4px 14px -2px rgba(255, 191, 0, 0.35), inset 0 -2px 0 rgba(13, 37, 66, 0.12);
+    }
+    .flap-tile-gold::after {
+      background: rgba(13, 37, 66, 0.16);
+    }
+    .flap-tile-compact {
+      width: 3.5rem;
+      height: 4.5rem;
+      font-size: 2.35rem;
+      border-radius: 0.625rem;
+    }
+
+    @keyframes splitFlapFlip {
+      0% { transform: rotateX(-85deg); opacity: 0.4; }
+      55% { transform: rotateX(12deg); opacity: 1; }
+      100% { transform: rotateX(0deg); opacity: 1; }
+    }
+    .flap-animate {
+      animation: splitFlapFlip 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes pushUpIn {
+      0% { transform: translateY(36px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .push-up-enter {
+      animation: pushUpIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between">
+
+    <!-- Lobby Display Header (Logo + Date & Time only) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md">
+      <div class="w-full flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxk8HWat6mRqKRNWV9GFL0IzELaTVinrFVhOk0xJOAZaWwDAT3gJrHYg3mlKZgltm8AhkhSebctNOPvNlmSgNF4MIHlm43jUDGLIrXcddFFw4yhmow81y_iswippCzB758FOiTj-wtMaMIJEFugbO1DadHUkQHImQTat717flJ70I0qYTVoeW92pkQZw78Q1E3yWWbeR-xbHh8yWAIT4q2PwKhe0LQsnZM5AoqwhbyopHgIUWJx0Kktg54-wAsGuSpJu8k1zEbL_vJrA" alt="Umbra Bank" class="h-16 w-auto object-contain shrink-0" data-stitch-original-src="87150857fae197f5===../../images/umbra-logo-horizontal-blue-gold.png">
+        </div>
+
+        <div class="flex flex-col items-end text-right">
+          <p id="live-clock-time" class="font-mono text-headline-md font-bold text-deep-burgundy tabular-nums leading-tight" data-design-text-token="headline-md">01:54 PM</p>
+          <p id="live-clock-date" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tue, Dec 22, 2026</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split-Flap Matrix Calling Area (Max 4 Active Calling Blocks, Push-Up Stack) -->
+    <main class="flex-1 flex flex-col justify-center px-gutter-xl py-gutter-lg">
+      <div id="calling-stack" class="w-full max-w-6xl mx-auto flex flex-col gap-gutter-md" aria-live="polite">
+        <!-- Calling blocks rendered here (max 4; newest pushes previous blocks up) -->
+      </div>
+    </main>
+
+    <!-- Bottom Strip: Serving Now at Counters -->
+    <footer class="bg-light-surface-container-lowest border-t-2 border-deep-burgundy px-gutter-xl py-gutter-lg">
+      <div class="w-full flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-light-success" aria-hidden="true"></span>
+            <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface" data-design-text-token="label-sm">SERVING NOW · AT COUNTERS</span>
+          </div>
+          <span id="active-calls-meta" class="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant" data-design-text-token="label-sm">
+            1 CALL ACTIVE · MAX 4 DISPLAYED ABOVE
+          </span>
+        </div>
+
+        <div id="counters-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <!-- Counter status cards rendered here -->
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const MAX_CALLING_BLOCKS = 4;
+
+    // Initial state matching the lobby display
+    let callingQueue = [
+      { counter: '03', ticket: 'A-304', service: 'Cash & Teller', isNew: false }
+    ];
+
+    let counterStates = [
+      { counter: '01', label: 'Teller', status: 'serving', ticket: 'A-303' },
+      { counter: '02', label: 'Deposits', status: 'serving', ticket: 'B-112' },
+      { counter: '03', label: 'Calling...', status: 'calling', ticket: 'A-304' },
+      { counter: '04', label: 'Open', status: 'ready', ticket: 'READY' },
+      { counter: '05', label: 'Priority', status: 'serving', ticket: 'V-008' },
+      { counter: '06', label: 'Open', status: 'ready', ticket: 'READY' }
+    ];
+
+    // Pleasant two-tone Web Audio chime on new teller call
+    let audioCtx = null;
+    function playCallChime() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25]; // C5 -> E5
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.55);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.16);
+          osc.stop(now + idx * 0.16 + 0.6);
+        });
+      } catch (e) {}
+    }
+
+    function createFlapTiles(text, isGold, compact, animate) {
+      return text.split('').map((ch, idx) => {
+        const classes = [
+          'flap-tile',
+          isGold ? 'flap-tile-gold' : '',
+          compact ? 'flap-tile-compact' : '',
+          animate ? 'flap-animate' : ''
+        ].filter(Boolean).join(' ');
+        const delay = animate ? `style="animation-delay: ${idx * 45}ms"` : '';
+        return `<span class="${classes}" ${delay}>${ch}</span>`;
+      }).join('');
+    }
+
+    function renderDisplay() {
+      const stackEl = document.getElementById('calling-stack');
+      const compact = callingQueue.length > 1;
+      const metaEl = document.getElementById('active-calls-meta');
+      metaEl.textContent = `${callingQueue.length} ${callingQueue.length === 1 ? 'CALL' : 'CALLS'} ACTIVE · MAX 4 DISPLAYED ABOVE`;
+
+      if (callingQueue.length === 0) {
+        stackEl.innerHTML = `
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-gutter-xl py-gutter-xl text-center">
+            <p class="font-headline text-headline-md text-light-on-surface-variant">All called customers are currently in service</p>
+          </div>
+        `;
+      } else {
+        stackEl.innerHTML = callingQueue.map((item) => {
+          const ticketTiles = createFlapTiles(item.ticket, false, compact, item.isNew);
+          const counterTiles = createFlapTiles(item.counter, true, compact, item.isNew);
+          const rowPad = compact ? 'px-gutter-lg py-gutter-md' : 'px-gutter-xl py-gutter-xl';
+          const enterClass = item.isNew ? 'push-up-enter' : '';
+          return `
+            <article class="bg-light-surface-container-lowest border-2 border-amber-accent rounded-lg ${rowPad} shadow-[0_8px_24px_-4px_rgba(0,98,204,0.10)] flex flex-wrap items-center justify-between gap-gutter-lg ${enterClass}">
+              <div class="flex flex-col items-start gap-1.5 min-w-[140px]">
+                <span class="inline-flex items-center px-4 py-1 rounded-full bg-deep-burgundy text-on-deep-burgundy font-label text-label-sm uppercase tracking-wider">
+                  CALLING
+                </span>
+                <p class="font-body text-body-md text-light-on-surface font-medium">${item.service}</p>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm" aria-label="Ticket ${item.ticket}">
+                ${ticketTiles}
+              </div>
+
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[28px] text-amber-accent" aria-hidden="true">arrow_forward</span>
+                <span class="font-label text-label-sm uppercase tracking-widest text-light-on-surface">COUNTER</span>
+                <div class="flex items-center gap-gutter-xs" aria-label="Counter ${item.counter}">
+                  ${counterTiles}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Reset isNew flag after rendering
+      callingQueue.forEach((item) => { item.isNew = false; });
+
+      // Render bottom Serving Now at Counters grid
+      const gridEl = document.getElementById('counters-grid');
+      gridEl.innerHTML = counterStates.map((c) => {
+        if (c.status === 'calling') {
+          return `
+            <div class="bg-light-surface-container-lowest border-2 border-amber-accent rounded-md px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-[#856404] uppercase tracking-wider">COUNTER ${c.counter}</p>
+                <p class="font-body text-body-sm text-[#856404] font-medium">Calling...</p>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm font-bold text-deep-burgundy tabular-nums shrink-0">${c.ticket}</span>
+            </div>
+          `;
+        }
+        if (c.status === 'serving') {
+          const isPriority = c.counter === '05';
+          const borderClass = isPriority ? 'border-amber-accent' : 'border-light-outline-variant';
+          return `
+            <div class="bg-light-surface-container-lowest border ${borderClass} rounded-md px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface uppercase tracking-wider">COUNTER ${c.counter}</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${c.label}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm font-bold text-deep-burgundy tabular-nums shrink-0">${c.ticket}</span>
+            </div>
+          `;
+        }
+        return `
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="font-label text-label-sm text-light-on-surface uppercase tracking-wider">COUNTER ${c.counter}</p>
+              <p class="font-body text-body-sm text-light-success font-medium">Open</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-light-success-container text-light-on-success-container font-label text-label-sm font-bold shrink-0">READY</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleQueueEvent(msg) {
+      if (!msg || !msg.type) return;
+      if (msg.type === 'CALL_CUSTOMER') {
+        // Remove existing entry for same counter if any, then push new call to bottom (push-up stack, max 4)
+        callingQueue = callingQueue.filter((q) => q.counter !== msg.counter);
+        callingQueue.push({
+          counter: msg.counter,
+          ticket: msg.ticket,
+          service: msg.service || 'Cash & Teller',
+          isNew: true
+        });
+        if (callingQueue.length > MAX_CALLING_BLOCKS) {
+          callingQueue = callingQueue.slice(callingQueue.length - MAX_CALLING_BLOCKS);
+        }
+        const cState = counterStates.find((c) => c.counter === msg.counter);
+        if (cState) {
+          cState.status = 'calling';
+          cState.ticket = msg.ticket;
+        }
+        playCallChime();
+        renderDisplay();
+      } else if (msg.type === 'IN_SERVICE') {
+        // Remove destinated counter block from calling stack and move to SERVING NOW
+        callingQueue = callingQueue.filter((q) => q.counter !== msg.counter);
+        const cState = counterStates.find((c) => c.counter === msg.counter);
+        if (cState) {
+          cState.status = 'serving';
+          cState.ticket = msg.ticket || cState.ticket;
+        }
+        renderDisplay();
+      }
+    }
+
+    // Listen for cross-tab Teller Operations updates via BroadcastChannel + localStorage fallback
+    try {
+      const channel = new BroadcastChannel('bqms-queue');
+      channel.onmessage = (event) => handleQueueEvent(event.data);
+    } catch (e) {}
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'bqms-queue-event' && event.newValue) {
+        try {
+          handleQueueEvent(JSON.parse(event.newValue));
+        } catch (e) {}
+      }
+    });
+
+    // Live clock update
+    function updateClock() {
+      const now = new Date();
+      const timeEl = document.getElementById('live-clock-time');
+      const dateEl = document.getElementById('live-clock-date');
+      if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+      }
+      if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      }
+    }
+
+    renderDisplay();
+    updateClock();
+    setInterval(updateClock, 30000);
+  </script>
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Umbra Bank BQMS",
+  "description": "Umbra Bank Branch Queue Management System featuring self-service customer kiosk, split-flap real-time queue display, teller operations console, service history, and admin monitoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
