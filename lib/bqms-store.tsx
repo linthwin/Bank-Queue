@@ -180,6 +180,15 @@ interface BQMSContextValue {
       'id' | 'waitingBase' | 'servingBase' | 'completedBase' | 'avgWait' | 'slaStatus'
     >
   ) => void;
+  updateServiceCategory: (
+    id: string,
+    patch: Partial<
+      Pick<
+        ServiceCategory,
+        'name' | 'slaTarget' | 'kioskWait' | 'assignedCounters' | 'kioskStatus' | 'showOnKiosk' | 'isPriority'
+      >
+    >
+  ) => void;
   clearNewFlags: () => void;
 }
 
@@ -1522,6 +1531,63 @@ export function BQMSProvider({ children }: { children: React.ReactNode }) {
     [state.session.name, updateState]
   );
 
+  const updateServiceCategory = useCallback(
+    (
+      id: string,
+      patch: Partial<
+        Pick<
+          ServiceCategory,
+          'name' | 'slaTarget' | 'kioskWait' | 'assignedCounters' | 'kioskStatus' | 'showOnKiosk' | 'isPriority'
+        >
+      >
+    ) => {
+      const current = stateRef.current;
+      const target = current.services.find((s) => s.id === id);
+      if (!target) return;
+
+      const updated: ServiceCategory = {
+        ...target,
+        ...patch,
+      };
+      const logId = sanitizeId(`aud-${Date.now()}`);
+      const logEntry: AuditLogEntry = {
+        id: logId,
+        action: `Updated service ${updated.name} (Prefix ${updated.prefix}, SLA ${updated.slaTarget}, ${updated.kioskStatus})`.slice(0, 240),
+        time: formatCurrentTime(),
+        actor: current.session.name || 'U Kyaw Zin',
+        branchCode: current.session.branchCode || 'YGN-01',
+      };
+
+      if (auth.currentUser) {
+        setDoc(
+          doc(db, 'services', sanitizeId(id)),
+          {
+            prefix: updated.prefix.slice(0, 4).toUpperCase(),
+            name: updated.name.slice(0, 80),
+            kioskTitleEn: updated.kioskTitleEn.slice(0, 60),
+            kioskTitleMm: updated.kioskTitleMm.slice(0, 120),
+            kioskDescEn: updated.kioskDescEn.slice(0, 120),
+            kioskDescMm: updated.kioskDescMm.slice(0, 160),
+            kioskWait: updated.kioskWait.slice(0, 20),
+            slaTarget: updated.slaTarget.slice(0, 20),
+            assignedCounters: updated.assignedCounters.slice(0, 40),
+            kioskStatus: updated.kioskStatus,
+            isPriority: Boolean(updated.isPriority),
+            showOnKiosk: Boolean(updated.showOnKiosk),
+          },
+          { merge: true }
+        ).catch(() => undefined);
+      }
+
+      updateState((prev) => ({
+        ...prev,
+        services: prev.services.map((s) => (s.id === id ? updated : s)),
+        auditLogs: [logEntry, ...prev.auditLogs],
+      }));
+    },
+    [updateState]
+  );
+
   const clearNewFlags = useCallback(() => {
     setState((prev) => {
       if (!prev.callingQueue.some((q) => q.isNew)) return prev;
@@ -1555,6 +1621,7 @@ export function BQMSProvider({ children }: { children: React.ReactNode }) {
         transferActiveTicket,
         addStaffUser,
         addServiceCategory,
+        updateServiceCategory,
         clearNewFlags,
       }}
     >

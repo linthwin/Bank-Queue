@@ -80,7 +80,9 @@ export default function RealTimeQueueDisplayPage() {
   }, [state.callingQueue, clearNewFlags]);
 
   const compact = state.callingQueue.length > 1;
-  const visibleCounters = state.counterStates.slice(0, 6);
+  const servingCounters = state.counterStates
+    .filter((c) => c.status === 'serving')
+    .slice(0, 6);
 
   return (
     <div className="min-h-screen flex flex-col justify-between bg-light-surface">
@@ -180,7 +182,7 @@ export default function RealTimeQueueDisplayPage() {
         </div>
       </main>
 
-      {/* Bottom Strip: Serving Now at Counters */}
+      {/* Bottom Strip: Serving Now at Counters (Active Serving Only) */}
       <footer className="bg-light-surface-container-lowest border-t-2 border-deep-burgundy px-gutter-xl py-gutter-lg">
         <div className="w-full flex flex-col gap-gutter-md">
           <div className="flex flex-wrap items-center justify-between gap-gutter-md">
@@ -194,35 +196,20 @@ export default function RealTimeQueueDisplayPage() {
               </span>
             </div>
             <span className="font-label text-label-sm uppercase tracking-widest text-light-on-surface-variant">
-              {state.callingQueue.length}{' '}
-              {state.callingQueue.length === 1 ? 'CALL' : 'CALLS'} ACTIVE · MAX 4
-              DISPLAYED ABOVE
+              {servingCounters.length}{' '}
+              {servingCounters.length === 1 ? 'COUNTER' : 'COUNTERS'} SERVING
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
-            {visibleCounters.map((c) => {
-              if (c.status === 'calling') {
-                return (
-                  <div
-                    key={c.counter}
-                    className="bg-light-surface-container-lowest border-2 border-amber-accent rounded-md px-gutter-md py-3 flex items-center justify-between gap-gutter-sm"
-                  >
-                    <div className="min-w-0">
-                      <p className="font-label text-label-sm text-[#856404] uppercase tracking-wider truncate">
-                        COUNTER {c.counter}
-                      </p>
-                      <p className="font-body text-body-sm text-[#856404] font-medium truncate">
-                        Calling...
-                      </p>
-                    </div>
-                    <span className="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm font-bold text-deep-burgundy tabular-nums shrink-0">
-                      {c.ticket}
-                    </span>
-                  </div>
-                );
-              }
-              if (c.status === 'serving') {
+          {servingCounters.length === 0 ? (
+            <div className="bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-md py-3 text-center">
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                No counters are currently serving.
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+              {servingCounters.map((c) => {
                 const isPriority = c.counter === '05';
                 return (
                   <div
@@ -244,27 +231,9 @@ export default function RealTimeQueueDisplayPage() {
                     </span>
                   </div>
                 );
-              }
-              return (
-                <div
-                  key={c.counter}
-                  className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-3 flex items-center justify-between gap-gutter-sm"
-                >
-                  <div className="min-w-0">
-                    <p className="font-label text-label-sm text-light-on-surface uppercase tracking-wider truncate">
-                      COUNTER {c.counter}
-                    </p>
-                    <p className="font-body text-body-sm text-light-success font-medium truncate">
-                      Open
-                    </p>
-                  </div>
-                  <span className="px-2.5 py-1 rounded bg-light-success-container text-light-on-success-container font-label text-label-sm font-bold shrink-0">
-                    READY
-                  </span>
-                </div>
-              );
-            })}
-          </div>
+              })}
+            </div>
+          )}
         </div>
       </footer>
     </div>

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 import {
@@ -122,20 +121,24 @@ export default function StaffLoginPage() {
             Customer Kiosk operates independently without staff sign-in.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link
+            <a
               href="/kiosk"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-deep-burgundy font-label text-label-sm hover:bg-light-secondary-container transition-colors"
             >
               <TabletSmartphone className="w-3.5 h-3.5" />
               <span>Open Customer Kiosk</span>
-            </Link>
-            <Link
+            </a>
+            <a
               href="/display"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-deep-burgundy font-label text-label-sm hover:bg-light-secondary-container transition-colors"
             >
               <MonitorPlay className="w-3.5 h-3.5" />
               <span>Open Lobby Display</span>
-            </Link>
+            </a>
           </div>
         </div>
       </aside>

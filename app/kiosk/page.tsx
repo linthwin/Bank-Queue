@@ -63,7 +63,10 @@ export default function CustomerKioskPage() {
     return () => clearInterval(id);
   }, []);
 
-  const kioskServices = state.services.filter((s) => s.showOnKiosk);
+  const visibleKioskServices = state.services.filter((s) => s.showOnKiosk);
+  const standardKioskServices = visibleKioskServices.filter((s) => !s.isPriority);
+  const priorityKioskServices = visibleKioskServices.filter((s) => s.isPriority);
+  const kioskServices = [...standardKioskServices, ...priorityKioskServices];
 
   const handleSelectService = (svc: ServiceCategory) => {
     const ticket = issueKioskTicket(svc.prefix);

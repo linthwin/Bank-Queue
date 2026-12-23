@@ -15,20 +15,65 @@ export default function AdminMonitoringPage() {
   const { state } = useBQMS();
   const [branchFilter, setBranchFilter] = useState('Yangon Main Branch');
 
-  const liveWaitingCount = state.waitingQueue.length;
-  const totalWaiting = 20 + liveWaitingCount;
-  const totalCompleted = 312 + Math.max(0, state.history.length - 6);
-  const totalTickets = totalCompleted + totalWaiting + 12;
+  const orderedServices = [
+    ...state.services.filter((s) => !s.isPriority),
+    ...state.services.filter((s) => s.isPriority),
+  ];
+
+  const summaryRows = orderedServices.map((svc) => {
+    const liveWaiting = state.waitingQueue.filter((t) => t.prefix === svc.prefix).length;
+    const liveServingCounters = state.counterStates.filter(
+      (c) =>
+        (c.status === 'serving' || c.status === 'calling') &&
+        c.ticket.startsWith(`${svc.prefix}-`)
+    ).length;
+    const liveCompleted = state.history.filter(
+      (h) => h.outcome === 'Completed' && h.ticket.startsWith(`${svc.prefix}-`)
+    ).length;
+    const waiting = liveWaiting;
+    const serving = liveServingCounters;
+    const completed = svc.completedBase + liveCompleted;
+    const slaStatus: 'Optimal' | 'High Load' | 'Breached' =
+      waiting >= 8 ? 'Breached' : waiting >= 4 ? 'High Load' : svc.slaStatus;
+
+    return {
+      svc,
+      waiting,
+      serving,
+      completed,
+      slaStatus,
+    };
+  });
+
+  const totalWaiting = summaryRows.reduce((acc, r) => acc + r.waiting, 0);
+  const totalServing = summaryRows.reduce((acc, r) => acc + r.serving, 0);
+  const totalCompleted = summaryRows.reduce((acc, r) => acc + r.completed, 0);
+  const totalTickets = totalCompleted + totalWaiting + totalServing;
+  const activeCountersCount = state.counterStates.filter(
+    (c) => c.status !== 'break'
+  ).length;
+  const totalCountersCount = state.counterStates.length || 6;
 
   const handleExportCsv = () => {
-    const headers = ['Service Category', 'Waiting', 'Serving', 'Completed', 'Avg Wait', 'SLA Status'];
-    const rows = state.services.map((s) => [
-      `"${s.name}"`,
-      s.waitingBase,
-      s.servingBase,
-      s.completedBase,
-      s.avgWait,
-      s.slaStatus,
+    const headers = [
+      'Prefix',
+      'Service Category',
+      'Waiting',
+      'Serving',
+      'Completed',
+      'Avg Wait',
+      'Target SLA',
+      'SLA Status',
+    ];
+    const rows = summaryRows.map(({ svc, waiting, serving, completed, slaStatus }) => [
+      svc.prefix,
+      `"${svc.name.replace(/"/g, '""')}"`,
+      waiting,
+      serving,
+      completed,
+      svc.avgWait,
+      svc.slaTarget,
+      slaStatus,
     ]);
     const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -136,84 +181,155 @@ export default function AdminMonitoringPage() {
                 <Monitor className="w-5 h-5 text-light-success" aria-hidden="true" />
               </header>
               <p className="font-mono text-mono-lg text-light-on-surface tabular-nums">
-                07 / 08
+                {String(activeCountersCount).padStart(2, '0')} / {String(totalCountersCount).padStart(2, '0')}
               </p>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                Counter 06 on break
+                {totalServing} actively serving / calling
               </p>
             </article>
           </section>
 
           {/* Service-Level Performance Table */}
           <section className="flex flex-col gap-gutter-md">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-headline text-headline-sm text-light-on-surface">
                 Service-Level Queue Summary
               </h2>
               <span className="font-label text-label-sm text-light-on-surface-variant">
-                Live Synced Updates
+                {summaryRows.length} services · Live Synced Updates
               </span>
             </div>
 
             <div className="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-[0_4px_20px_-2px_rgba(0,98,204,0.06)]">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full min-w-[760px] text-left border-collapse">
                 <thead>
                   <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
-                    <th className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <th
+                      scope="col"
+                      className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap"
+                    >
+                      Prefix
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap"
+                    >
                       Service Category
                     </th>
-                    <th className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <th
+                      scope="col"
+                      className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap"
+                    >
                       Waiting
                     </th>
-                    <th className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <th
+                      scope="col"
+                      className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap"
+                    >
                       Serving
                     </th>
-                    <th className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <th
+                      scope="col"
+                      className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap"
+                    >
                       Completed
                     </th>
-                    <th className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <th
+                      scope="col"
+                      className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap"
+                    >
                       Avg Wait
                     </th>
-                    <th className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant">
+                    <th
+                      scope="col"
+                      className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap"
+                    >
+                      Target SLA
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant text-center whitespace-nowrap"
+                    >
                       SLA Status
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-light-outline-variant">
-                  {state.services.slice(0, 4).map((svc) => (
+                  {summaryRows.map(({ svc, waiting, serving, completed, slaStatus }) => (
                     <tr
                       key={svc.id}
                       className="hover:bg-light-surface-container-low transition-colors"
                     >
-                      <td className="px-gutter-lg py-4 font-title text-title-md text-light-on-surface">
-                        {svc.name}
-                      </td>
-                      <td className="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums">
-                        {String(svc.waitingBase).padStart(2, '0')}
-                      </td>
-                      <td className="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums">
-                        {String(svc.servingBase).padStart(2, '0')}
-                      </td>
-                      <td className="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums">
-                        {svc.completedBase}
-                      </td>
-                      <td className="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
-                        {svc.avgWait}
-                      </td>
-                      <td className="px-gutter-lg py-4">
+                      <td className="px-gutter-lg py-4 whitespace-nowrap">
                         <span
                           className={
-                            svc.slaStatus === 'Optimal'
+                            svc.isPriority
+                              ? 'inline-flex items-center justify-center min-w-[32px] px-2 py-0.5 rounded bg-amber-accent text-on-amber-accent font-mono text-mono-sm font-bold'
+                              : 'inline-flex items-center justify-center min-w-[32px] px-2 py-0.5 rounded bg-light-secondary-container text-deep-burgundy font-mono text-mono-sm font-bold'
+                          }
+                        >
+                          {svc.prefix}
+                        </span>
+                      </td>
+                      <td className="px-gutter-lg py-4">
+                        <div className="font-title text-title-md text-light-on-surface">
+                          {svc.name}
+                        </div>
+                        <div className="font-body text-body-sm text-light-on-surface-variant">
+                          Counters {svc.assignedCounters}
+                        </div>
+                      </td>
+                      <td className="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums text-right whitespace-nowrap">
+                        {String(waiting).padStart(2, '0')}
+                      </td>
+                      <td className="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums text-right whitespace-nowrap">
+                        {String(serving).padStart(2, '0')}
+                      </td>
+                      <td className="px-gutter-lg py-4 font-mono text-mono-md text-light-on-surface tabular-nums text-right whitespace-nowrap">
+                        {completed}
+                      </td>
+                      <td className="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums text-right whitespace-nowrap">
+                        {svc.avgWait}
+                      </td>
+                      <td className="px-gutter-lg py-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums text-right whitespace-nowrap">
+                        {svc.slaTarget}
+                      </td>
+                      <td className="px-gutter-lg py-4 text-center whitespace-nowrap">
+                        <span
+                          className={
+                            slaStatus === 'Optimal'
                               ? 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm'
+                              : slaStatus === 'Breached'
+                              ? 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm'
                               : 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm'
                           }
                         >
-                          {svc.slaStatus}
+                          {slaStatus}
                         </span>
                       </td>
                     </tr>
                   ))}
                 </tbody>
+                <tfoot>
+                  <tr className="border-t-2 border-light-outline-variant bg-light-surface-container-low font-semibold">
+                    <td
+                      colSpan={2}
+                      className="px-gutter-lg py-3 font-label text-label-lg text-light-on-surface"
+                    >
+                      Total Across All Services
+                    </td>
+                    <td className="px-gutter-lg py-3 font-mono text-mono-md text-deep-burgundy tabular-nums text-right whitespace-nowrap">
+                      {String(totalWaiting).padStart(2, '0')}
+                    </td>
+                    <td className="px-gutter-lg py-3 font-mono text-mono-md text-deep-burgundy tabular-nums text-right whitespace-nowrap">
+                      {String(totalServing).padStart(2, '0')}
+                    </td>
+                    <td className="px-gutter-lg py-3 font-mono text-mono-md text-deep-burgundy tabular-nums text-right whitespace-nowrap">
+                      {totalCompleted}
+                    </td>
+                    <td colSpan={3} className="px-gutter-lg py-3" />
+                  </tr>
+                </tfoot>
               </table>
             </div>
           </section>
